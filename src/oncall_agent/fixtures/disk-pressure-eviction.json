@@ -1,0 +1,50 @@
+{
+  "id": "disk-pressure-eviction",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "KubeNodeNotReady",
+      "namespace": "incident-lab",
+      "node": "node-3",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "Node node-3 reports DiskPressure, pods are being evicted"
+    }
+  },
+  "pod_status": {
+    "pod": "cache-worker-2",
+    "phase": "Evicted",
+    "restart_count": 0,
+    "last_state": {
+      "reason": "Evicted",
+      "exit_code": null
+    }
+  },
+  "logs": [
+    "2026-11-29T13:00:00Z kubelet: node-3 condition DiskPressure=True",
+    "2026-11-29T13:00:01Z kubelet: evicting pod cache-worker-2 (low disk space)"
+  ],
+  "metrics": null,
+  "service_endpoints": null,
+  "node_status": {
+    "node": "node-3",
+    "disk_free_pct": 3,
+    "disk_pressure": true
+  },
+  "configmap": null,
+  "root_cause_keywords": [
+    "disk pressure",
+    "low disk space",
+    "node disk full",
+    "eviction"
+  ],
+  "action": {
+    "name": "clean_node_disk",
+    "args": {
+      "node": "node-3"
+    },
+    "description": "Prune unused images/logs on node-3 and cordon it until disk recovers",
+    "dangerous": true
+  }
+}

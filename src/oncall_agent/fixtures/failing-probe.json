@@ -1,0 +1,52 @@
+{
+  "id": "failing-probe",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "KubePodNotReady",
+      "namespace": "incident-lab",
+      "pod": "web-5f1",
+      "severity": "warning"
+    },
+    "annotations": {
+      "summary": "Pod incident-lab/web-5f1 is not ready"
+    }
+  },
+  "pod_status": {
+    "pod": "web-5f1",
+    "phase": "Running",
+    "restart_count": 3,
+    "last_state": {
+      "reason": "Readiness probe failed: HTTP 503",
+      "exit_code": null
+    }
+  },
+  "logs": [
+    "2026-11-29T12:00:00Z server listening on :8080 (startup takes ~25s to warm cache)",
+    "2026-11-29T12:00:05Z readiness probe GET /healthz -> 503 (cache not warm)",
+    "2026-11-29T12:00:15Z readiness probe GET /healthz -> 503 (cache not warm)"
+  ],
+  "metrics": {
+    "memory_usage_mb": 120,
+    "memory_limit_mb": 512,
+    "cpu_throttled_pct": 0
+  },
+  "service_endpoints": null,
+  "node_status": null,
+  "configmap": null,
+  "root_cause_keywords": [
+    "readiness probe",
+    "probe failed",
+    "startup time",
+    "probe too aggressive"
+  ],
+  "action": {
+    "name": "adjust_probe_timing",
+    "args": {
+      "pod": "web-5f1",
+      "initial_delay_seconds": 30
+    },
+    "description": "Increase the readiness probe's initialDelaySeconds from 5s to 30s",
+    "dangerous": true
+  }
+}

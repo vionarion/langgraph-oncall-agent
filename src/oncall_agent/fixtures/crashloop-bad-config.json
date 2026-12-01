@@ -1,0 +1,52 @@
+{
+  "id": "crashloop-bad-config",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "KubePodCrashLooping",
+      "namespace": "incident-lab",
+      "pod": "api-server",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "Pod incident-lab/api-server is restarting repeatedly"
+    }
+  },
+  "pod_status": {
+    "pod": "api-server",
+    "phase": "CrashLoopBackOff",
+    "restart_count": 12,
+    "last_state": {
+      "reason": "Error",
+      "exit_code": 1
+    }
+  },
+  "logs": [
+    "2026-11-29T09:10:01Z loading config from /etc/api/config.yaml",
+    "2026-11-29T09:10:01Z FATAL: invalid value for DB_POOL_SIZE: \"ten\" (expected integer)",
+    "2026-11-29T09:10:01Z process exiting with code 1"
+  ],
+  "metrics": {
+    "memory_usage_mb": 40,
+    "memory_limit_mb": 256,
+    "cpu_throttled_pct": 0
+  },
+  "service_endpoints": null,
+  "node_status": null,
+  "configmap": null,
+  "root_cause_keywords": [
+    "bad config",
+    "invalid config",
+    "db_pool_size",
+    "config error"
+  ],
+  "action": {
+    "name": "rollback_config",
+    "args": {
+      "pod": "api-server",
+      "to_revision": "previous"
+    },
+    "description": "Roll back api-server's ConfigMap to the previous revision and restart",
+    "dangerous": true
+  }
+}

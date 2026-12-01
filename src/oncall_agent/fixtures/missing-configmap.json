@@ -1,0 +1,49 @@
+{
+  "id": "missing-configmap",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "KubePodCrashLooping",
+      "namespace": "incident-lab",
+      "pod": "notifier-1",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "Pod incident-lab/notifier-1 cannot start"
+    }
+  },
+  "pod_status": {
+    "pod": "notifier-1",
+    "phase": "CreateContainerConfigError",
+    "restart_count": 0,
+    "last_state": {
+      "reason": "CreateContainerConfigError",
+      "exit_code": null
+    }
+  },
+  "logs": [
+    "2026-11-29T16:00:00Z Error: configmap \"notifier-settings\" not found"
+  ],
+  "metrics": null,
+  "service_endpoints": null,
+  "node_status": null,
+  "configmap": {
+    "name": "notifier-settings",
+    "namespace": "incident-lab",
+    "exists": false
+  },
+  "root_cause_keywords": [
+    "configmap not found",
+    "missing configmap",
+    "config not found"
+  ],
+  "action": {
+    "name": "create_configmap",
+    "args": {
+      "name": "notifier-settings",
+      "namespace": "incident-lab"
+    },
+    "description": "Recreate the notifier-settings ConfigMap from the last known-good values",
+    "dangerous": true
+  }
+}
