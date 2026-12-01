@@ -1,0 +1,51 @@
+{
+  "id": "cpu-throttle-latency",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "HighRequestLatency",
+      "namespace": "incident-lab",
+      "pod": "api-server-2",
+      "severity": "warning"
+    },
+    "annotations": {
+      "summary": "p99 latency for api-server-2 above 2s"
+    }
+  },
+  "pod_status": {
+    "pod": "api-server-2",
+    "phase": "Running",
+    "restart_count": 0,
+    "last_state": {
+      "reason": null,
+      "exit_code": null
+    }
+  },
+  "logs": [
+    "2026-11-29T14:00:00Z request handled in 2340ms (usually <100ms)",
+    "2026-11-29T14:00:02Z request handled in 2890ms (usually <100ms)"
+  ],
+  "metrics": {
+    "memory_usage_mb": 90,
+    "memory_limit_mb": 256,
+    "cpu_limit_millicores": 100,
+    "cpu_throttled_pct": 87
+  },
+  "service_endpoints": null,
+  "node_status": null,
+  "configmap": null,
+  "root_cause_keywords": [
+    "cpu throttl",
+    "cpu limit",
+    "throttling"
+  ],
+  "action": {
+    "name": "increase_cpu_limit",
+    "args": {
+      "pod": "api-server-2",
+      "new_limit_millicores": 500
+    },
+    "description": "Raise api-server-2's CPU limit from 100m to 500m",
+    "dangerous": true
+  }
+}

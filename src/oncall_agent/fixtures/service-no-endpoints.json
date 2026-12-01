@@ -1,0 +1,51 @@
+{
+  "id": "service-no-endpoints",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "KubeServiceNoEndpoints",
+      "namespace": "incident-lab",
+      "service": "checkout-svc",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "Service incident-lab/checkout-svc has no endpoints"
+    }
+  },
+  "pod_status": {
+    "pod": "checkout-7f2",
+    "phase": "Running",
+    "restart_count": 0,
+    "last_state": {
+      "reason": null,
+      "exit_code": null
+    }
+  },
+  "logs": [
+    "2026-11-29T17:00:00Z checkout-7f2 is Running and passing health checks",
+    "2026-11-29T17:00:00Z checkout-7f2 labels: app=checkout, version=v2",
+    "2026-11-29T17:00:00Z checkout-svc selector: app=checkout, version=v1"
+  ],
+  "metrics": null,
+  "service_endpoints": {
+    "service": "checkout-svc",
+    "endpoints": []
+  },
+  "node_status": null,
+  "configmap": null,
+  "root_cause_keywords": [
+    "selector mismatch",
+    "no endpoints",
+    "label mismatch",
+    "wrong selector"
+  ],
+  "action": {
+    "name": "fix_service_selector",
+    "args": {
+      "service": "checkout-svc",
+      "selector": "app=checkout,version=v2"
+    },
+    "description": "Update checkout-svc's selector to match the running pods' labels (version=v2)",
+    "dangerous": true
+  }
+}

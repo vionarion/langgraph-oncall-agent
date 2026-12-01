@@ -1,0 +1,52 @@
+{
+  "id": "oomkill",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "KubePodCrashLooping",
+      "namespace": "incident-lab",
+      "pod": "memory-hog",
+      "severity": "critical"
+    },
+    "annotations": {
+      "summary": "Pod incident-lab/memory-hog is restarting repeatedly"
+    }
+  },
+  "pod_status": {
+    "pod": "memory-hog",
+    "phase": "Running",
+    "restart_count": 7,
+    "last_state": {
+      "reason": "OOMKilled",
+      "exit_code": 137
+    }
+  },
+  "logs": [
+    "2026-11-29T10:02:11Z memory-hog starting",
+    "2026-11-29T10:02:40Z allocating buffer, size=96MiB",
+    "2026-11-29T10:02:41Z container killed: signal=SIGKILL (oom)"
+  ],
+  "metrics": {
+    "memory_usage_mb": 32,
+    "memory_limit_mb": 32,
+    "cpu_throttled_pct": 0
+  },
+  "service_endpoints": null,
+  "node_status": null,
+  "configmap": null,
+  "root_cause_keywords": [
+    "oom",
+    "out of memory",
+    "oomkilled",
+    "memory limit"
+  ],
+  "action": {
+    "name": "increase_memory_limit",
+    "args": {
+      "pod": "memory-hog",
+      "new_limit_mb": 128
+    },
+    "description": "Raise memory-hog's memory limit from 32Mi to 128Mi and restart it",
+    "dangerous": true
+  }
+}

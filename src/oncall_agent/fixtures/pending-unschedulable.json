@@ -1,0 +1,50 @@
+{
+  "id": "pending-unschedulable",
+  "alert": {
+    "status": "firing",
+    "labels": {
+      "alertname": "KubePodNotScheduled",
+      "namespace": "incident-lab",
+      "pod": "batch-job-9",
+      "severity": "warning"
+    },
+    "annotations": {
+      "summary": "Pod incident-lab/batch-job-9 is Pending"
+    }
+  },
+  "pod_status": {
+    "pod": "batch-job-9",
+    "phase": "Pending",
+    "restart_count": 0,
+    "last_state": {
+      "reason": "Unschedulable",
+      "exit_code": null
+    }
+  },
+  "logs": [
+    "2026-11-29T15:00:00Z FailedScheduling: 0/3 nodes available: insufficient memory (requested 8Gi)"
+  ],
+  "metrics": null,
+  "service_endpoints": null,
+  "node_status": {
+    "node": "cluster",
+    "available_nodes": 3,
+    "max_free_memory_gb": 4
+  },
+  "configmap": null,
+  "root_cause_keywords": [
+    "insufficient memory",
+    "unschedulable",
+    "no node",
+    "not enough resources"
+  ],
+  "action": {
+    "name": "scale_nodepool",
+    "args": {
+      "nodepool": "default",
+      "add_nodes": 1
+    },
+    "description": "Add one node to the pool so batch-job-9's 8Gi request fits",
+    "dangerous": true
+  }
+}
