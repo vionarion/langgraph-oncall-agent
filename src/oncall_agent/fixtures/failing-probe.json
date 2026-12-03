@@ -48,5 +48,6 @@
     },
     "description": "Increase the readiness probe's initialDelaySeconds from 5s to 30s",
     "dangerous": true
-  }
+  },
+  "root_cause": "The readiness probe fails because it is too aggressive: the app needs longer to start than the probe's initial delay."
 }

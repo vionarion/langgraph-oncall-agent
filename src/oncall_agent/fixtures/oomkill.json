@@ -48,5 +48,6 @@
     },
     "description": "Raise memory-hog's memory limit from 32Mi to 128Mi and restart it",
     "dangerous": true
-  }
+  },
+  "root_cause": "The container is OOMKilled: it allocates more memory than its 32Mi memory limit allows."
 }
