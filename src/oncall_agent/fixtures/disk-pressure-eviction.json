@@ -46,5 +46,6 @@
     },
     "description": "Prune unused images/logs on node-3 and cordon it until disk recovers",
     "dangerous": true
-  }
+  },
+  "root_cause": "Pods are evicted because the node is under disk pressure (its disk is almost full)."
 }

@@ -48,5 +48,6 @@
     },
     "description": "Roll back api-server's ConfigMap to the previous revision and restart",
     "dangerous": true
-  }
+  },
+  "root_cause": "The pod crash-loops because of an invalid configuration value (DB_POOL_SIZE) in the ConfigMap."
 }

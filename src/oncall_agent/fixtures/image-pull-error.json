@@ -43,5 +43,6 @@
     },
     "description": "Correct the deployment's image tag and roll out again",
     "dangerous": true
-  }
+  },
+  "root_cause": "The pod cannot start because the image cannot be pulled: the deployment uses a wrong or non-existent image tag."
 }

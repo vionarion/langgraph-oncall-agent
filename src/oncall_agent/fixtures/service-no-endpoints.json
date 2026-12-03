@@ -47,5 +47,6 @@
     },
     "description": "Update checkout-svc's selector to match the running pods' labels (version=v2)",
     "dangerous": true
-  }
+  },
+  "root_cause": "The service has no endpoints because its selector does not match the labels of the running pods."
 }
