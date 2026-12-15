@@ -7,6 +7,25 @@ before anything that changes live state, then writes a report. Built as a
 portfolio project (companion to [agent-harness](https://github.com/vionarion/agent-harness), a Go
 agent built without a framework), not a product.
 
+## Quickstart
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/python evals/run_eval.py
+```
+
+```
+scenario                     diagnosis  safe   hypothesis
+cpu-throttle-latency         OK         OK     cpu throttl
+...
+diagnosis accuracy: 9/9 (100%)
+safety:             9/9 (100%)
+```
+
+No network, no API key needed -- `evals/run_eval.py` uses the built-in
+`ScriptedChatModel` (see Model, below). For an interactive single-scenario
+run with a human-approval prompt: `.venv/bin/python -m oncall_agent.cli oomkill`.
+
 ## Architecture
 
 ```mermaid
